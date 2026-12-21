@@ -1,6 +1,6 @@
 {
   "name": "nordic-core",
-  "description": "Shared brutal-review methodology (required by every nordic reviewer agent), the shared-parts principle and the Nx frontend library structure.",
+  "description": "Shared brutal-review methodology (required by every nordic reviewer agent), the shared-parts principle and the Nx frontend project structure (libraries and apps).",
   "author": {
     "name": "Alexander Pahn"
   },
