@@ -46,7 +46,9 @@ Applies to components, directives, pipes and services.
 - Constants are never plain fields: a constant with meaning goes to the topic's `constants/`, a code constant is a
   `signal(…)` member.
 - No static fields. Static methods, such as Angular's `ngTemplateContextGuard`, are functions and stay.
-- Order: injections first, then everything else.
+- Order: injections first, then everything else. This means plain `inject(…)` calls. An inject helper that needs
+  other members (`injectRetry(this.state, this.errorState)`) sits below them and gets them as plain values; never
+  turn its arguments into getters only to move it up.
 
 ```ts
 @Service()
