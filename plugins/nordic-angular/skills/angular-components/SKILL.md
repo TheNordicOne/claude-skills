@@ -33,15 +33,30 @@ Rules for Angular v20+ component development. For signals see angular-signals, f
 
 - Each module or library uses its own prefix of at most 4 characters that identifies its origin (kebab-case for components, camelCase for directives)
 
-## Class Member Ordering
+## Fields of a class Angular creates
 
-1. `inject()` calls
-2. Inputs and outputs
-3. View/content queries
-4. Signals and computed properties
-5. Other properties
-6. Lifecycle hooks
-7. Methods
+Applies to components, directives, pipes and services.
+
+- A field is one of four things: an injection (`inject(…)`), a signal (`signal`, `computed`, `input`, `linkedSignal`,
+  resources and the like), a function, or an Observable for events (a `Subject`).
+- All state is a `signal(…)`, even if it does not change yet. That includes every `Map`, `Set`, array or object held
+  in a field. Inside a function, a `Map` or `Set` stays plain.
+- A value derived from other signals is a `computed(…)`. A value that depends on no signal is a plain `signal(…)`:
+  a `computed` that reads no signal is refused (`@angular-eslint/reactive-context-must-read-signal`).
+- Constants are never plain fields: a constant with meaning goes to the topic's `constants/`, a code constant is a
+  `signal(…)` member.
+- No static fields. Static methods, such as Angular's `ngTemplateContextGuard`, are functions and stay.
+- Order: injections first, then everything else.
+
+```ts
+@Service()
+export class MosText {
+  private readonly locale = inject(LOCALE);
+
+  private readonly texts = signal(flatten(inject(MOS_WORDING)));
+  private readonly plurals = signal(new Intl.PluralRules(WORDING_LANGUAGE)); // WORDING_LANGUAGE from constants/
+}
+```
 
 ## Member Visibility
 

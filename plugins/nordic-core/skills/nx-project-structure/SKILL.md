@@ -42,7 +42,8 @@ Rules:
 - A building block that only exists to make up another one is that one's part, exported or not; everything else
   is a main concept.
 - A building block's file holds only that block: code constants (sizes, counts, timings only its code needs) are its
-  members, constants with business meaning go to `constants/`, types to `types/`, functions to `helpers/`.
+  members (in Angular as signals, see `nordic-angular:angular-components`, "Fields of a class Angular creates"),
+  constants with business meaning go to `constants/`, types to `types/`, functions to `helpers/`.
 - Code stays in the topic that uses it, exported or not. Code several topics use goes to `shared/`.
 - Tests sit next to what they test.
 - Where the framework requires a layout, conventions or the casing of folder and file names, it wins.
@@ -104,6 +105,7 @@ function routes(): Routes {
 - No loose files and no unknown folder names: `eslint-plugin-boundaries`, `boundaries/no-unknown-files`.
 - File order: a local rule `declaration-order` (imports, then interfaces and types, then consts, then functions and
   classes).
+- Fields of a class Angular creates: a local rule `component-fields`.
 
 ## Sources
 

@@ -24,3 +24,7 @@ compatibility: Requires Angular 20+
 - **No `providedIn`** — when the service needs explicit provisioning by a parent
 
 If in doubt, start without `providedIn` and provide it at the narrowest scope that works.
+
+## Fields
+
+A service follows the same field rules as a component: see `nordic-angular:angular-components`, "Fields of a class Angular creates".
