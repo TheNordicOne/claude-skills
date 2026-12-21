@@ -28,6 +28,7 @@ metadata:
         <part>.ts .html .css .spec.ts
       directives/<name>.ts         # flat files, no subfolders
       context/<name>.ts            # tokens or contexts this topic reads: a part context or a setting
+      constants/<topic>-constants.ts  # constants with a meaning of their own
       types/<topic>-types.ts
       helpers/<name>.ts            # named after its function or the purpose its functions share; else helpers.ts
     shared/                        # same folders, files named after their content; for code several topics use
@@ -38,12 +39,14 @@ metadata:
 - The main concept sits at the top of its topic folder; the fixed folders hold only what belongs to it.
 - A component or directive that only exists to compose another one is that one's part (`components/` or
   `directives/`), exported or not; everything else is a main concept.
+- A component, directive, pipe or service file holds only that class. A constant it needs is a member of the class;
+  a constant with a meaning of its own goes to `constants/`.
+- A code constant (like a gap in pixels) of any other file is a `const` in that file.
 - Code stays in the topic that uses it, exported or not; code no topic uses stays in the topic whose types it works
   with. Only code several topics of this library use leaves: to `shared/`, or its own topic if the library exports it.
 - A pipe (or other template adapter) that only renders a service sits next to that service.
-- Types go to `types/`, except types only their declaring helper uses and the interface a token is typed with;
-  never into a component's or service's file.
-- Otherwise never split a file to fit the folders; constants stay in the file that uses them.
+- Types go to `types/`, except types only their declaring helper uses and the interface a token is typed with.
+- Otherwise never split a file to fit the folders.
 - Specs and their test helpers sit next to the file they test.
 - No other folder names, no loose files in `lib/`.
 - One component, directive, pipe or service per file.
