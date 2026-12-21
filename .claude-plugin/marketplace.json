@@ -43,7 +43,7 @@
     {
       "name": "nordic-workflow",
       "source": "./plugins/nordic-workflow",
-      "description": "Process skills: TDD, testing principles, grill-me, war-game, breaker, mini-alex, triage, ubiquitous language, architecture review."
+      "description": "Process skills: TDD, testing principles, grill-me, war-game, breaker, triage, ubiquitous language, architecture review."
     }
   ]
 }
