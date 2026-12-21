@@ -35,8 +35,9 @@ metadata:
 
 ## Rules
 
-- The main concept sits at the top of its topic folder; the fixed folders hold only what belongs to it. An exported
-  component is always a main concept.
+- The main concept sits at the top of its topic folder; the fixed folders hold only what belongs to it.
+- A component or directive that only exists to compose another one is that one's part (`components/` or
+  `directives/`), exported or not; everything else is a main concept.
 - Code stays in the topic that uses it, exported or not; code no topic uses stays in the topic whose types it works
   with. Only code several topics of this library use leaves: to `shared/`, or its own topic if the library exports it.
 - A pipe (or other template adapter) that only renders a service sits next to that service.
