@@ -11,9 +11,12 @@ Use Baseline 2024 features. Verify availability on caniuse/MDN before using newe
 ## Colors
 
 - **Use `oklch()` color space** — NEVER use hex, `rgb()`, or `hsl()` for colors
-- **Use relative color syntax for color manipulation** — `oklch(from var(--color) calc(l - 0.1) c h)`
-- **Do NOT use `color-mix()`** for color manipulation — it blends all channels at once and can shift hue unexpectedly
-- `color-mix()` is acceptable only for truly blending two distinct colors
+- **Relative color syntax to change one channel of one color** — `oklch(from var(--color) calc(l - 0.1) c h)`: lighter,
+  darker, less chroma, more transparent, while hue stays exactly where it is
+- **`color-mix()` is allowed** where it is the better tool: blending two colors or two tokens (a tint of a hue toward
+  the surface, a hover state between two tokens), or a mix whose share is a variable. Always name the space:
+  `color-mix(in oklch, var(--hue) 20%, var(--surface))`, so the mix stays perceptually even
+- Pick by intent: one color adjusted → relative color syntax; two colors combined → `color-mix()`
 - Define color tokens as `oklch` values in CSS custom properties
 
 ### Relative Color Syntax — Channel Controls
