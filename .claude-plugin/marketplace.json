@@ -23,7 +23,7 @@
     {
       "name": "nordic-design",
       "source": "./plugins/nordic-design",
-      "description": "UI foundations principles and a design-system review process, plus the design-system-reviewer and finding-verifier agents."
+      "description": "UI foundations principles, a process for turning designs into code and a design-system review process, plus the design-system-reviewer and finding-verifier agents."
     },
     {
       "name": "nordic-dotnet",
